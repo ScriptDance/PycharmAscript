@@ -1,0 +1,85 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>com.aojoy.ascript</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>AScript</name>
+
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+
+    <vendor email="aojoytec@163.com" url="https://www.aojoy.cn">奥悦科技</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description>Introduction: AScript is a powerful IDE plugin designed to streamline the development of automation and logic scripts across multiple environments. Whether you are building for Android, iOS, or Windows, AScript provides a unified workflow to help you write, debug, and deploy code more efficiently.</description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>PythonCore</depends>
+<!--    <depends>PythonCore</depends>-->
+    <depends>com.intellij.modules.lang</depends>
+    <!--    <depends>org.intellij.plugins</depends>-->
+
+    <resource-bundle>messages.MyMessageBundle</resource-bundle>
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.aojoy.ascript.stroge.DeviceManagerService"/>
+        <toolWindow id="MyToolWindow" factoryClass="com.aojoy.ascript.MyToolWindowFactory"
+                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
+
+        <!--        <newProjectWizard.languageGenerator   implementation="com.aojoy.demo.MyLanguageGeneratorNewProjectWizard" />-->
+
+        <!--        <newProjectWizard.generator-->
+        <!--                implementation="com.aojoy.demo.MyGeneratorNewProjectWizard"/>-->
+
+        <!--        <newProjectWizard.languageGenerator language="Python"  implementation="com.aojoy.demo.MyLanguageGeneratorNewProjectWizard" />-->
+
+        <directoryProjectGenerator  implementation="com.aojoy.ascript.template.AScriptProjectGenerator2"/>
+
+        <directoryProjectGenerator  implementation="com.aojoy.ascript.template.CrossPlatformTemplate"/>
+
+
+
+        <postStartupActivity implementation="com.aojoy.ascript.run.MyPostStartupActivity"/>
+        <configurationType implementation="com.aojoy.ascript.run.MyScriptConfigurationType"/>
+        <notificationGroup id="As Notification Group" displayType="BALLOON" bundle="messages.MyMessageBundle"
+                           key="notification.group.custom.notification.group"/>
+
+<!--        <directoryProjectGenerator implementation="com.intellij.ide.util.projectWizard.EmptyWebProjectTemplate"/>-->
+
+    </extensions>
+
+
+
+
+
+<!--    当然可以！在运行（Run）和停止（Stop）按钮所在的区域添加一个带下拉菜单的按钮是完全可行的。-->
+
+<!--    在 IntelliJ IDEA 的“新 UI”（New UI）中，那个区域通常属于 MainToolbarRight 或者特定的 ToolbarRunGroup。-->
+
+<!--    要实现“点击呼出下拉菜单”，最简单且官方推荐的方式是使用 DefaultActionGroup 并将其配置为 popup="true"。-->
+
+<!--    第一步：在 plugin.xml 中配置按钮组-->
+<!--    你需要定义一个 group，并将它放入正确的工具栏位置。-->
+
+<!--    XML-->
+
+    <actions>
+        <group id="MyCustomRunDropdown"
+               class="com.aojoy.ascript.action.ToolGroupAction"
+               text="AScript工具箱"
+               description="包含各种工具"
+               popup="true"
+               icon="/icons/logo.svg">
+
+            <add-to-group group-id="MainToolbarRight" anchor="before" relative-to-action="RunConfiguration"/>
+        </group>
+        <action id="AsDownloadAction" class="com.aojoy.ascript.action.DownloadWebFileAction" text="下载资源" description="下载远程文件到本地"/>
+    </actions>
+
+</idea-plugin>
